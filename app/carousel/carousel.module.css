@@ -277,3 +277,24 @@
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
+
+.muteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texte-noir);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.muteButton:hover {
+  background: rgba(0, 0, 0, 0.08);
+  transform: scale(1.05);
+}

@@ -30,7 +30,15 @@ export default function CarouselPage() {
   const [active, setActive] = useState(0)
   const [answer, setAnswer] = useState<Answer>(null)
   const [showChoiceBox, setShowChoiceBox] = useState(false)
-  const { volume, setVolume, playMusic, pauseMusic } = useAudio()
+
+  const {
+    volume,
+    setVolume,
+    isMuted,
+    toggleMute,
+    playMusic,
+    pauseMusic,
+  } = useAudio()
 
   useEffect(() => {
     playMusic()
@@ -219,13 +227,14 @@ export default function CarouselPage() {
           aria-label="Volume de la musique"
         />
 
-        <input 
-        className={styles.buttonVolumme}
-        type="button"
-        value={volume > 0 ? '🔊' : '🔇'}
-        onClick={() => setVolume(volume > 0 ? 0 : 0.35)}
-        aria-label={volume > 0 ? 'Couper le son' : 'Activer le son'}
-        />
+        <button
+          type="button"
+          className={styles.muteButton}
+          onClick={toggleMute}
+          aria-label={isMuted ? 'Réactiver le son' : 'Couper le son'}
+        >
+          {isMuted ? '🔇' : '🔊'}
+        </button>
       </div>
     </main>
   )
