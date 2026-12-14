@@ -28,14 +28,14 @@
 .titleWrap {
   position: relative;
   width: min(680px, 100%);
-  height: 1.6em;
-  margin: 0 auto;
+  height: clamp(2.64rem, 7.2vw, 5.4rem);
+  margin: 10px auto 0;
   overflow: hidden;
 }
 
 .title {
   position: absolute;
-  top: 0;
+  top: 4px;
   left: 50%;
   margin: 0;
   color: var(--texte-noir);
@@ -100,22 +100,90 @@
   }
 }
 
+.easterEgg {
+  margin-top: 8px;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.enterChoices {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  width: min(680px, 100%);
+  margin: 0 auto;
+  counter-reset: menu;
+}
+
 .enterButton {
-  max-width: 700px;
-  padding: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 22px 4px;
   border: 0;
   background: transparent;
   color: var(--texte-noir);
   font-family: var(--font-rubik), Arial, sans-serif;
-  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-size: clamp(1.45rem, 4.5vw, 2.4rem);
   font-style: italic;
   font-weight: 400;
-  line-height: 1.2;
-  text-align: center;
+  line-height: 1.15;
+  text-align: left;
   cursor: pointer;
-  transition: opacity 0.3s ease;
+  transition:
+    padding-left 0.3s ease,
+    padding-right 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.enterButton::after {
+  content: '→';
+  color: var(--texte-noir);
+  font-family: var(--font-rubik), Arial, sans-serif;
+  font-size: 1.15rem;
+  font-style: normal;
+  opacity: 0.35;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .enterButton:hover {
-  opacity: 0.7;
+  padding-left: 14px;
+  padding-right: 10px;
+  opacity: 0.85;
+}
+
+.enterButton:hover::after {
+  transform: translateX(5px);
+  opacity: 0.8;
+}
+
+.enterButton:active {
+  opacity: 0.65;
+}
+
+@media (max-width: 520px) {
+  .content {
+    padding: 32px 20px;
+  }
+
+  .enterButton {
+    gap: 12px;
+    padding: 18px 2px;
+    font-size: clamp(1.25rem, 6vw, 1.8rem);
+  }
+
+  .enterButton::before {
+    margin-top: 3px;
+    font-size: 0.62rem;
+  }
+
+  .enterButton::after {
+    font-size: 1rem;
+  }
 }

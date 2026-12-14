@@ -5,21 +5,22 @@ import { useEffect, useRef, useState } from 'react'
 import { useAudio } from './../components/AudioProvider'
 import styles from './carousel.module.css'
 
+
 const slides = [
   {
-    src: '/images/photo-1.jpg',
+    src: '/images/machu-picchu.png',
     alt: 'Souvenir 1',
-    caption: 'Première image',
+    caption: 'Notre premier voyage ensemble au Pérou',
   },
   {
-    src: '/images/photo-2.jpg',
+    src: '/images/epinal.png',
     alt: 'Souvenir 2',
-    caption: 'Deuxième image',
+    caption: 'Petite balade au Parc du Château d’Epinal',
   },
   {
-    src: '/images/photo-3.jpg',
+    src: '/images/cuisine1.png',
     alt: 'Souvenir 3',
-    caption: 'Troisième image',
+    caption: 'Après le 8e porridge de la semaine et  je fais semblant d\'être dégouté alors que j\'aime trop ',
   },
 ]
 
@@ -81,7 +82,7 @@ export default function CarouselPage() {
 
     const timer = setTimeout(() => {
       setShowChoiceBox(true)
-    }, 3000)
+    }, 6000)
 
     return () => clearTimeout(timer)
   }, [active])
@@ -190,8 +191,8 @@ export default function CarouselPage() {
               <Image
                 src={
                   answer === 'yes'
-                    ? '/images/reponse-oui.jpg'
-                    : '/images/reponse-non.jpg'
+                    ? '/images/bebe.jpg'
+                    : '/images/bebe.jpg'
                 }
                 alt={answer === 'yes' ? 'Réponse oui' : 'Réponse non'}
                 fill
@@ -236,6 +237,19 @@ export default function CarouselPage() {
           {isMuted ? '🔇' : '🔊'}
         </button>
       </div>
+      <div className={styles.buttonBackHome}>
+        <button
+            type="button"
+            className={styles.backHomeButton}
+            onClick={() => {
+                window.location.href = '/'
+            }}
+            aria-label="Retour à l’accueil"
+            >
+            ←
+            </button>
+      </div>
     </main>
   )
-}
+}   
+  

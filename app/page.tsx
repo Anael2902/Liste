@@ -1,4 +1,3 @@
-// app/page.tsx
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -18,20 +17,31 @@ export default function HomePage() {
     <main className={styles.screen}>
       <div className={styles.background} />
 
-         <div className={styles.content}>
+      <div className={styles.content}>
         {!ready ? (
           <>
-          <div className={styles.titleWrap} />
-            <h1 className={styles.title}>Lucia la plus belle</h1>
+            <div className={styles.titleWrap}>
+              <h1 className={styles.title}>Lucia la plus belle</h1>
+            </div>
+
             <div className={styles.bar} />
           </>
         ) : (
-           <button
-            className={styles.enterButton}
-            onClick={() => router.push('/carousel')}
-          >
-            Des images pour te montrer mes projections avec toi 
-          </button>
+          <div className={styles.enterChoices}>
+            <button
+              className={styles.enterButton}
+              onClick={() => router.push('/carousel')}
+            >
+              Des images pour te montrer mes projections avec toi
+            </button>
+   <p className={styles.easterEgg}>easter egg apres la 3eme image, patiente 5 secondes</p>
+            <button
+              className={styles.enterButton}
+              onClick={() => router.push('/videos')}
+            >
+              Des petites vidéos qui donnent le sourire
+            </button>
+          </div>
         )}
       </div>
     </main>
