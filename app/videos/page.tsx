@@ -14,40 +14,46 @@ type Video = {
 const videos: Video[] = [
   {
     id: 'video-1',
-    title: 'Première vidéo',
+    title: 'Juste trop belle',
     src: '/videos/video1.mp4',
-    poster: '/images/videos/video-1.jpg',
+    poster: '/images-videos/video-1.jpg',
   },
   {
     id: 'video-2',
-    title: 'Deuxième vidéo',
+    title: 'Madame la directrice',
     src: '/videos/video2.mp4',
-    poster: '/images/videos/video-2.jpg',
+    poster: '/images-videos/video-2.jpg',
   },
   {
     id: 'video-3',
-    title: 'Troisième vidéo',
+    title: 'La plus mignonne',
     src: '/videos/video3.mp4',
-    poster: '/images/videos/video-3.jpg',
+    poster: '/images-videos/video-3.jpg',
   },
   {
     id: 'video-4',
-    title: 'Quatrième vidéo',
+    title: 'Qué miras bobo',
     src: '/videos/video4.mp4',
-    poster: '/images/videos/video-4.jpg',
+    poster: '/images-videos/video-4.jpg',
   },
   {
     id: 'video-5',
-    title: 'Cinquième vidéo',
+    title: 'Une bombe??',
     src: '/videos/video5.mp4',
-    poster: '/images/videos/video-5.jpg',
+    poster: '/images-videos/video-5.jpg',
   },
   {
     id: 'video-6',
-    title: 'Sixième vidéo',
+    title: 'T\'étais d\'accord avec Louane..',
     src: '/videos/video6.mp4',
-    poster: '/images/videos/video-6.jpg',
+    poster: '/images-videos/video-6.jpg',
   },
+  {
+    id: 'video-7',
+    title: 'La plus belle et la plus belle des coupes',
+    src: '/videos/video7.mp4',
+    poster: '/images-videos/video-7.jpg',
+  }
 ]
 
 export default function VideosPage() {
@@ -86,7 +92,6 @@ export default function VideosPage() {
 
       <header className={styles.header}>
         <h1 className={styles.title}>Des vidéos qui me font sourire</h1>
-        <p className={styles.intro}>Clique sur une vidéo.</p>
       </header>
 
       <div className={styles.grid}>
@@ -104,6 +109,7 @@ export default function VideosPage() {
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className={styles.thumbnailImage}
+                loading="eager"
               />
 
               <span className={styles.playIcon} aria-hidden="true">

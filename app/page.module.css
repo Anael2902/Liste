@@ -15,6 +15,15 @@
   inset: 0;
   background: url('/images/loader.jpg') center / cover no-repeat;
   opacity: 0.12;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    #d91023 0% 33.33%,
+    #ffffff 33.33% 66.66%,
+    #d91023 66.66% 100%
+  );
+  opacity: 0.14;
 }
 
 .content {
@@ -101,10 +110,13 @@
 }
 
 .easterEgg {
+  position: relative;
+  bottom: 100px;
   margin-top: 8px;
   color: var(--texte-doux);
   font-size: 0.85rem;
   font-style: italic;
+
 }
 
 .enterChoices {

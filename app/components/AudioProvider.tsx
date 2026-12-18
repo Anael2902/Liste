@@ -24,7 +24,7 @@ const AudioContext = createContext<AudioContextValue | null>(null)
 
 export function AudioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const [volume, setVolumeState] = useState(0.6)
+  const [volume, setVolumeState] = useState(0.2)
   const [isMuted, setIsMuted] = useState(false)
 
   useEffect(() => {

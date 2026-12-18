@@ -21,7 +21,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--fond-clair);
+  background-color: var(--fond-clair);
   color: var(--texte-noir);
   font-family: var(--font-rubik), Arial, Helvetica, sans-serif;
 }
